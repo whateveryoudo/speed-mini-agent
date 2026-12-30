@@ -1,5 +1,6 @@
 import os
-from typing import Any, Iterator
+from collections.abc import Iterable
+from typing import Any
 
 from dotenv import load_dotenv
 from openai import OpenAI
@@ -55,7 +56,7 @@ class LLMClient:
         tools: list[dict[str, Any]] | None = None,
         model: str | None = None,
         temperature: float = 0.7,
-    ) -> Iterator[ChatCompletionChunk]:
+    ) -> Iterable[ChatCompletionChunk]:
         """流式调用模型，逐 chunk 返回。"""
         kwargs: dict[str, Any] = {
             "model": model or self.model,
